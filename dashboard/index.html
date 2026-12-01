@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Radar 6 — which unlaunched protocol is worth farming</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header>
+  <h1>Token Radar 6</h1>
+  <p class="sub">A fitted radar for token launches that do not exist yet: every pre-token protocol in the sealed snapshot, ranked by implied value, with a 90% range and a farm verdict costed in dollars per hour.</p>
+  <p class="meta" id="meta"></p>
+</header>
+
+<section id="integrity" aria-label="Read this first">
+  <h2>Read this first: what this radar gets wrong</h2>
+  <div id="integrity-body"></div>
+  <p class="fine">The $/hour verdicts assume a $1,000 position over a 90-day season, a 7% airdrop share of the fitted value, 5 on-chain actions at the cheapest chain's gas, and 0.6% entry/exit slippage. Change any assumption and the verdicts move; the arithmetic is printed on every row so you can redo it.</p>
+</section>
+
+<section id="board-section" aria-label="Board">
+  <h2>Board <span class="count" id="board-count"></span></h2>
+  <div class="controls">
+    <label>Search <input id="q" type="search" placeholder="name or slug" autocomplete="off"></label>
+    <label>Category <select id="cat"><option value="">All categories</option></select></label>
+    <label>Verdict <select id="verdict"><option value="">All verdicts</option><option value="worth it">worth it</option><option value="marginal">marginal</option><option value="skip">skip</option></select></label>
+    <label>Sort <select id="sort">
+      <option value="rank">Rank (implied value)</option>
+      <option value="net">Net $/hour, best first</option>
+      <option value="odds">Launch odds, best first</option>
+      <option value="tvl">TVL, largest first</option>
+      <option value="implied">Implied value, largest first</option>
+    </select></label>
+    <button id="clear" type="button">Clear</button>
+  </div>
+  <p class="hint">Click a row for its detail view: fitted value, 90% range, the $/hour arithmetic, and the dated farm plan.</p>
+  <table id="board">
+    <thead><tr>
+      <th>#</th><th>Protocol</th><th>Category</th><th>TVL</th><th>Fitted FDV</th><th>Odds</th><th>Implied value</th><th>90% range</th><th>Net $/h</th>
+    </tr></thead>
+    <tbody id="board-body"></tbody>
+  </table>
+  <p class="fine" id="board-note"></p>
+</section>
+
+<section id="detail" aria-label="Detail" hidden>
+  <h2 id="detail-title"></h2>
+  <div id="detail-body"></div>
+</section>
+
+<section id="model" aria-label="Model">
+  <h2>How the radar is built — and how it was checked</h2>
+  <div id="model-body"></div>
+</section>
+
+<footer>
+  <p>Snapshot: <span id="src"></span>. The board ranks pre-token protocols only; a protocol is called pre-token when its record carries no market cap, no Gecko id and no symbol. Nothing on this page is investment advice: the model is a fit to one snapshot, and its own validation says half its value calls are off by more than the factor in the integrity strip.</p>
+</footer>
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
